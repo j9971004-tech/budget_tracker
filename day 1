@@ -1,0 +1,45 @@
+# Budget Tracker & Alert System - Day 1 Challenge
+
+# Define monthly category budgets (in SGD)
+BUDGETS = {
+    "Food": 50.00,
+    "Transport": 30.00,
+    "Entertainment": 40.00
+}
+
+def analyze_expenses(file_path):
+    category_totals = {}
+    
+    # Parse expenses from text file
+    with open(file_path, "r") as file:
+        for line in file:
+            line = line.strip()
+            if not line:
+                continue
+            
+            category, amount = line.split(",")
+            category = category.strip()
+            amount = float(amount.strip())
+            
+            # Accumulate totals per category
+            category_totals[category] = category_totals.get(category, 0.0) + amount
+
+    # Display results and check budget limits
+    print("=" * 35)
+    print("       DAILY EXPENSE REPORT       ")
+    print("=" * 35)
+    
+    for category, total in category_totals.items():
+        limit = BUDGETS.get(category, 0.0)
+        status = "OK"
+        
+        if total > limit:
+            over_amount = total - limit
+            status = f"ALERT! Over budget by ${over_amount:.2f}"
+            
+        print(f"[{category}] Spent: ${total:.2f} | Limit: ${limit:.2f} -> {status}")
+        
+    print("=" * 35)
+
+if __name__ == "__main__":
+    analyze_expenses("expenses.txt")
